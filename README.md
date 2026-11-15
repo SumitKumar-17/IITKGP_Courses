@@ -6,6 +6,8 @@ UAV flight logs treated as a **database problem**: high-rate telemetry in a Time
 field names onto shared concepts, hybrid SQL and vector retrieval with pgvector, and natural-language SQL that is guarded by four independent
 layers. Every design choice is backed by a measurement in `bench/results/`.
 
+**Project demonstration video:** [Google Drive folder](https://drive.google.com/drive/folders/1o3Y9K7iLKCQYoX_s-QHZ8DWhNwDeCH4Y)
+
 <p align="center">
   <img src="docs/assets/screens/deck-overview-light-1440.png" width="49%" alt="Overview">
   <img src="docs/assets/screens/deck-flight-report-light-1440.png" width="49%" alt="Incident report with citations">
