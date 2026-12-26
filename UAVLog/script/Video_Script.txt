@@ -1,0 +1,277 @@
+SEMANTIC LOG ANALYTICS [UAV LOG]: VIDEO SCRIPT (about 7 minutes)
+Sumit Kumar (22CS30056), Advanced Database Management Systems (CS60113) Term Project
+
+This is the only script. 41 short steps, about 517 spoken words, roughly 7 minutes. The project PPT is submitted separately.
+
+HOW TO RECORD
+  1. Open the site (the hosted address, or the local one), wait for the Overview to load, and click Tour in the top bar. It starts on the quick path.
+  2. Press Enter to do each step's action (it types or clicks for you) and move on; the arrow keys go back and forward.
+  3. Press H to hide the card so only the spotlight shows (drag the card by its top edge if it covers something). N shows the narration under the card.
+  4. Say the SAY line in your own words. <angle brackets> say what the action is. Press F to switch to the full 90-step tour if you want more.
+  The hosted site is read-only: uploads and notes are off.
+
+
+======================================================================
+OVERVIEW
+======================================================================
+
+[1] A database problem
+Show: UAV flight logs: 300 real PX4 flights, 70.7 million telemetry samples and over three thousand
+      text events, all in one PostgreSQL.
+SAY:  A drone writes a log on every flight. I treated the whole collection as a database problem:
+      seventy million samples, three thousand events and two autopilots' vocabularies, in one
+      PostgreSQL.
+
+[2] Ctrl+K   <Click here>
+Show: The command palette jumps to any page, and turns what you type into a search or a question.
+SAY:  Control K opens a palette. It jumps to any page, and it also searches the events as you type.
+
+[3] Type into the palette   <Type this>
+Show: Type a few words, for example battery low.
+SAY:  I type battery low.
+
+[4] Result: matching events
+Show: The palette ran the hybrid search while you typed. Each row is a real event with its flight
+      and time; Enter opens the flight at that moment. The first two rows turn the words into a full
+      search or a question.
+SAY:  As I type, the matching events appear, each linking to the exact moment in a flight.
+
+[5] Close the palette   <Press Esc>
+Show: Press Escape to close it.
+SAY:  Escape closes it.
+
+======================================================================
+ONE FLIGHT
+======================================================================
+
+[6] One flight
+Show: Board, firmware, duration and the pilot's notes from the original log, then everything the
+      database knows about this flight.
+SAY:  This is one flight: a CZI board, twelve minutes fifty-four, and the parachute was used.
+
+[7] Flight modes and events   <Hover the marks>
+Show: The ribbon is the flight mode through time. Red triangles are critical events and yellow ticks
+      are warnings. Drag across any chart to zoom this window.
+SAY:  The ribbon is the mode through time and the marks are events; the outlined window shows what
+      the charts are zoomed to.
+
+[8] Behaviour strip
+Show: Each 10 seconds of this flight compared with the same moments in every other flight: blue is
+      typical, red is unusual. One vector search per window.
+SAY:  Every ten seconds are compared with their five nearest windows in all other flights, one
+      vector search each, and shown as a percentile. Red means unlike anything else.
+
+[9] Click the most unusual moment   <Click here>
+Show: The most unusual windows are listed under the strip. Clicking one jumps every chart to it and
+      explains it.
+SAY:  I click the most unusual moment and the charts jump to it.
+
+[10] Why it is unusual
+Show: The signal statistics furthest from the typical flight, in units of the typical spread: here
+      the pitch and the position are changing in a way no normal flight does.
+SAY:  The panel says why: these statistics are far from the corpus' typical value, for example a
+      pitch of minus twenty-nine degrees.
+
+[11] Replay the flight   <Click Replay>
+Show: Press Replay: the time cursor sweeps every chart and the track, and events surface as it
+      passes them. Space plays and pauses; the arrows step 5 seconds.
+SAY:  Replay plays the flight back at sixteen times speed; every chart and the track follow the
+      cursor.
+
+[12] Pause the replay   <Click Pause>
+Show: Pause where the failure begins.
+SAY:  I pause at the failure.
+
+[13] Incident report
+Show: A report written from numbered evidence. The database computes the evidence with SQL; the
+      model only writes prose and must cite it; citations that do not exist are removed.
+SAY:  The numbers never come from the model: SQL gathers numbered evidence, the model writes prose
+      and must cite it, and every citation is checked.
+
+[14] Write the report   <Click here>
+Show: One click gathers the evidence with SQL and asks the model to write from it. It takes a few
+      seconds the first time and is saved afterwards.
+SAY:  I ask for the incident report. The database gathers the evidence first.
+
+[15] Click a citation   <Click here>
+Show: A citation chip jumps the charts to the cited moment.
+SAY:  Clicking E-six takes the charts to the failsafe moment.
+
+[16] Similar moments
+Show: Each flight is cut into overlapping 10-second windows, each embedded by how every signal
+      behaved. Pick a moment, find where other flights behaved the same way.
+SAY:  A second use of vectors: ten-second windows, embedded by signal behaviour, searched with an
+      HNSW index.
+
+[17] Find them   <Click here>
+Show: Use the slider or press the button to search all flights.
+SAY:  I search for moments like this one.
+
+[18] Result: the matching moments
+Show: One best window per other flight, closest first. Lower distance means more alike; the events
+      inside each window are listed so you can see whether the match is meaningful.
+SAY:  The nearest windows from other flights, with the events that happened in them.
+
+======================================================================
+SEARCH
+======================================================================
+
+[19] Semantic search
+Show: Search over the text of every event by meaning. This query uses none of the words in many of
+      the matching events.
+SAY:  Semantic search: I asked for motor failure during takeoff.
+
+======================================================================
+ASK
+======================================================================
+
+[20] Ask in English   <Type this>
+Show: A question becomes a database query, checked, run read-only; you see the answer and the query.
+SAY:  I ask which board had the most failsafes.
+
+[21] Result: the answer
+Show: A short answer and a table. The numbers come from the database; the model only wrote the
+      query.
+SAY:  The table is the real query result.
+
+[22] How it was answered   <Click here>
+Show: The SQL that ran (rebuilt from the parse tree), the planner's cost estimate and every action
+      the guard took: one SELECT, allow-listed views, a restricted role, a timeout.
+SAY:  The evidence panel shows the SQL, the cost and the guard's actions, so a wrong answer can be
+      caught by reading it.
+
+======================================================================
+MAP
+======================================================================
+
+[23] Where the flights happened   <Click a dot>
+Show: Every flight with a GPS fix at its mean position. Blue none, yellow one or two, red three or
+      more critical events; larger dots are longer flights. Click a dot for its card.
+SAY:  Every flight with a GPS fix, coloured by critical events.
+
+======================================================================
+FLEET
+======================================================================
+
+[24] Flight galaxy   <Hover a point>
+Show: Every flight is a point placed by its 32-dimension behavioural signature, projected to two
+      dimensions. Nearby flights behaved alike. Click a point to open the flight.
+SAY:  Every flight placed by how it behaved; close points behaved alike.
+
+======================================================================
+PATTERNS
+======================================================================
+
+[25] What happens around an event   <Choose an event>
+Show: Pick an event kind and a window: for every other kind, the share of flights in which it
+      occurred shortly before or after, against how common it is overall (the lift).
+SAY:  Patterns shows what usually happens before and after an event.
+
+[26] Result: what happens before
+Show: Each bar is the share of flights where that kind occurred within the window before the chosen
+      event; the tick is how common it is overall. A bar far past its tick is a real pattern.
+SAY:  Bars far beyond the tick are not chance.
+
+======================================================================
+RULE LAB
+======================================================================
+
+[27] Rule lab   <Click a rule>
+Show: The detectors are plain threshold rules. Pick one, move its threshold, and it is re-run over
+      every flight and scored against the autopilot's own warnings.
+SAY:  The event detectors are threshold rules; this lab tunes them live.
+
+[28] The trade-off
+Show: Precision, recall and F1 across the whole range; the pink line is your setting and the dashed
+      line the shipped threshold. Warnings are a proxy, not ground truth.
+SAY:  The curve shows the trade-off, with the shipped threshold marked; the warnings are a proxy,
+      not ground truth.
+
+======================================================================
+WORKBENCH
+======================================================================
+
+[29] Explain   <Click here>
+Show: Explain draws the planner's plan as a tree with each node's share of the cost and the limit
+      used for admission. Nothing is executed.
+SAY:  Explain draws the planner's plan and the cost against the limit.
+
+[30] Result: the plan
+Show: Each node is a planner step with its share of the cost; the total is compared with the
+      admission limit. Look for Seq Scan against Index Scan to see how the table is read.
+SAY:  The plan as a tree with each step's share of the cost.
+
+[31] A hostile query   <Type this>
+Show: Reading a server file is refused by name, whatever the role could do.
+SAY:  Now a hostile query: reading a server file.
+
+[32] Refused   <Click Run>
+Show: The guard refuses it before the database sees it. 46 hostile queries are tested, each refused
+      for the intended reason.
+SAY:  It is refused by the guard, by name.
+
+[33] Result: the refusal
+Show: The reason is shown in plain words and nothing reached the database. Try a second one: a query
+      on a table that is not in the allow-list.
+SAY:  It names the reason it refused.
+
+======================================================================
+DATA EXPLORER
+======================================================================
+
+[34] Schema map   <Hover a table>
+Show: The relations diagram is read live from the catalog: tables, keys and foreign keys. Hover a
+      table to follow its links; click it to browse.
+SAY:  The schema as a diagram, drawn from the catalog. Flight is the hub.
+
+======================================================================
+DATABASE
+======================================================================
+
+[35] Where the space goes
+Show: 70.7 million samples: 12.5 GB as row storage, about 385 MB in the columnstore, 32 times
+      smaller, all chunks compressed.
+SAY:  The telemetry is thirty-two times smaller in the columnstore.
+
+======================================================================
+ONTOLOGY
+======================================================================
+
+[36] The ontology
+Show: Signals, subsystems, failure modes and event kinds and how they relate; stored in ordinary
+      tables and walked with recursive queries. Both autopilots' fields map to these names.
+SAY:  The semantic layer: sixty-three concepts, fifty-five relations, and a mapping from both
+      autopilots' fields.
+
+======================================================================
+BENCHMARKS
+======================================================================
+
+[37] TimescaleDB against DuckDB
+Show: Storage, the six queries and load throughput for the same data in both engines.
+SAY:  Experiment four: against DuckDB, with an honest mixed result.
+
+[38] Vector indexes
+Show: Recall against latency for HNSW, IVFFlat and DiskANN with build time and size; HNSW m=32
+      reaches 0.95 recall in 2.4 ms against 362 ms exact.
+SAY:  HNSW reaches ninety-five percent recall in two point four milliseconds.
+
+[39] Filtered search
+Show: Post-filtering returns 0 of 10 rows when a filter keeps 0.1 percent; the router uses the
+      planner's estimate to choose exact search or HNSW.
+SAY:  Filtered search under-returns, which is why the search routes itself.
+
+[40] Natural-language SQL
+Show: Accuracy on 27 held-out questions: 0.89 with the semantic views, 0.70 with documentation
+      alone, 0.26 without.
+SAY:  Documentation is the big effect; the views' extra gain is not significant.
+
+======================================================================
+UPLOAD
+======================================================================
+
+[41] That is the whole system
+Show: One PostgreSQL with TimescaleDB and pgvector holds the time series, the ontology, the events
+      and the embeddings; the application, the search and the guarded SQL sit on top. Press Finish
+      to end the tour.
+SAY:  One database, measured at every step. Thank you.
