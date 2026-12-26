@@ -34,7 +34,7 @@ BTech + MTech (Dual Degree) coursework from **IIT Kharagpur, Computer Science & 
 | Folder | Course / Project |
 |---|---|
 | [CS60021_AnomalyGFM_Project](CS60021_AnomalyGFM_Project) | CS60021 term project (AnomalyGFM) |
-| [UAVLog](UAVLog) | CS60113 Advanced Database Management Systems term project (Semantic Log Analytics for UAV flight logs) |
+| [CS60113_UAVLog](CS60113_UAVLog) | CS60113 Advanced Database Management Systems term project (Semantic Log Analytics for UAV flight logs) |
 | [CS60092_ReARTeR_Project](CS60092_ReARTeR_Project) | CS60092 Information Retrieval term project (ReARTeR) |
 | [CS60003_cacti](CS60003_cacti) | CS60003 High Performance Computer Architecture, CACTI assignment |
 | [CS60003_gem5](CS60003_gem5) | CS60003 High Performance Computer Architecture, gem5 assignment |
